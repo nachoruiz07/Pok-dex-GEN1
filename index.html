@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex Gen 1</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="background-animation"></div>
+
+    <header class="glass-header">
+        <div class="logo-container">
+            <i class="fa-solid fa-gamepad"></i>
+            <h1>Pokédex <span class="highlight">Gen 1</span></h1>
+        </div>
+
+        <nav class="main-nav">
+            <button class="nav-btn active" data-tab="pokedex">Pokédex</button>
+            <button class="nav-btn" data-tab="gyms">Gimnasios</button>
+            <button class="nav-btn" data-tab="team">Tu Equipo</button>
+        </nav>
+
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Buscar Pokémon...">
+        </div>
+    </header>
+
+    <main>
+        <!-- Pokedex Section -->
+        <section id="pokedex-section" class="tab-content active">
+            <div id="pokedex-grid" class="pokemon-grid">
+                <!-- Pokemon cards will be injected here -->
+                <div class="loading-spinner" id="loading">
+                    <div class="spinner"></div>
+                    Loading Pokémon...
+                </div>
+            </div>
+        </section>
+
+        <!-- Gym Leaders Section -->
+        <section id="gyms-section" class="tab-content">
+            <h2 class="section-title">Líderes de Gimnasio de Kanto</h2>
+            <div id="gym-leaders-grid" class="gym-grid">
+                <!-- Gym Leaders injected via JS -->
+            </div>
+        </section>
+
+        <!-- Team Builder Section -->
+        <section id="team-section" class="tab-content">
+            <h2 class="section-title">Creador de Equipo</h2>
+            
+            <div class="team-builder-container">
+                <div class="my-team-slots" id="team-slots">
+                    <!-- 6 slots for team -->
+                    <div class="team-slot empty">1</div>
+                    <div class="team-slot empty">2</div>
+                    <div class="team-slot empty">3</div>
+                    <div class="team-slot empty">4</div>
+                    <div class="team-slot empty">5</div>
+                    <div class="team-slot empty">6</div>
+                </div>
+
+                <div class="team-evaluation panel">
+                    <h3>Evaluación del Equipo</h3>
+                    <button id="evaluate-btn" class="action-btn">Analizar contra Gimnasios</button>
+                    <div id="evaluation-results" class="evaluation-results">
+                        <!-- Results injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for details -->
+    <div id="pokemonModal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close-btn">&times;</span>
+            <div class="modal-body">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <script src="javascript.js"></script>
+</body>
+
+</html>
